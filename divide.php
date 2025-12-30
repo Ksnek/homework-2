@@ -1,17 +1,12 @@
 <?php
 
-$input = trim(stream_get_contents(STDIN));
-$parts = preg_split('/\s+/', $input);
+$a = trim(fgets(STDIN));
+$b = trim(fgets(STDIN));
 
-if (count($parts) < 2) {
-    fwrite(STDERR, "Введите, пожалуйста, два числа" . PHP_EOL);
-    exit(1);
-}
-
-$a = $parts[0];
-$b = $parts[1];
-
-if (!ctype_digit($a) || !ctype_digit($b)) {
+if (
+    filter_var($a, FILTER_VALIDATE_INT) === false ||
+    filter_var($b, FILTER_VALIDATE_INT) === false
+) {
     fwrite(STDERR, "Введите, пожалуйста, число" . PHP_EOL);
     exit(1);
 }
@@ -24,5 +19,5 @@ if ($b === 0) {
     exit(1);
 }
 
-$result = $a / $b;
+$result = intdiv($a, $b);
 fwrite(STDOUT, $result . PHP_EOL);
